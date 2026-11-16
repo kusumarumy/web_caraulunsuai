@@ -20,7 +20,6 @@ import { useMapStore } from "@/stores/mapStore";
 import { useTerrainAnalysisStore } from "@/stores/terrainAnalysisStore";
 import { Switch } from "@/components/ui/switch";
 import { Slider } from "@/components/ui/slider";
-import { StatusBadge } from "@/components/ui/status-badge";
 import { Note, Section } from "@/components/ui/section";
 import Measurement from "@/components/analysis/Measurement";
 import {
@@ -373,11 +372,6 @@ export default function TerrainPanel() {
                 <span className="flex-1 text-ink">
                   {t(terrain.id === "global" ? "terrain_global" : "terrain_project")}
                 </span>
-                {terrain.id === "project" &&
-                  (sourceStatus === "unavailable" ||
-                    sourceStatus === "not_configured") && (
-                  <StatusBadge status="pending" />
-                )}
               </label>
             );
           })}
@@ -387,6 +381,11 @@ export default function TerrainPanel() {
             {t(`terrain_source_status_${sourceStatus}`)}
           </Note>
         </div>
+        {projectSourceConfigured && (
+          <div className="mt-2.5">
+            <Note tone="info">{t("terrain_project_metadata")}</Note>
+          </div>
+        )}
         {mapState.terrain === "global" && (
           <div className="mt-2.5">
             <Note tone="info">{t("terrain_global_note")}</Note>
