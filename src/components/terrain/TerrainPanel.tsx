@@ -316,13 +316,6 @@ export default function TerrainPanel() {
   const result = analysis.result;
   const isProjectSource = mapState.terrain === "project";
   const projectSourceConfigured = isTerrainUsable(TERRAINS.project);
-  const sourceStatus = projectSourceConfigured
-    ? analysis.sourceStatus
-    : "not_configured";
-  const sourceStatusTone =
-    sourceStatus === "unavailable" || sourceStatus === "not_configured"
-      ? "warn"
-      : "info";
 
   return (
     <>
@@ -376,21 +369,6 @@ export default function TerrainPanel() {
             );
           })}
         </div>
-        <div className="mt-2.5">
-          <Note tone={sourceStatusTone}>
-            {t(`terrain_source_status_${sourceStatus}`)}
-          </Note>
-        </div>
-        {projectSourceConfigured && (
-          <div className="mt-2.5">
-            <Note tone="info">{t("terrain_project_metadata")}</Note>
-          </div>
-        )}
-        {mapState.terrain === "global" && (
-          <div className="mt-2.5">
-            <Note tone="info">{t("terrain_global_note")}</Note>
-          </div>
-        )}
       </Section>
 
       <Section
