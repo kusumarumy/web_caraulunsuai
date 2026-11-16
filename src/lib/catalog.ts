@@ -1,0 +1,289 @@
+import type { Dataset } from "@/types/layer";
+import { R2 } from "./config";
+
+const r2 = (path: string) => (R2 ? `${R2}/${path}` : "");
+
+export const DATASETS: Dataset[] = [
+  
+  {
+    id: "aoi_fotoudara",
+    title: {
+      id: "AOI Foto Udara",
+      en: "Aerial Photography AOI",
+      pt: "AOI de Fotografia Aérea",
+    },
+    abstract: {
+      id: "Batas area cakupan survei foto udara wilayah Caraulun–Suai.",
+      en: "Coverage boundary of the aerial photography survey in Caraulun–Suai.",
+      pt: "Limite da área de cobertura do levantamento fotográfico aéreo em Caraulun–Suai.",
+    },
+    kind: "vector",
+    format: "GeoJSON",
+    coverage: {
+      id: "Caraulun–Suai",
+      en: "Caraulun–Suai",
+      pt: "Caraulun–Suai",
+    },
+    source: "Local GeoJSON",
+    status: "available",
+    metadata: {
+      crs: "EPSG:4326",
+      quality: "Aerial photography survey area",
+    },
+    target: "public/data/geojson/aoi_fotoudara.geojson",
+  },
+
+  {
+    id: "aoi_lidar",
+    title: {
+      id: "AOI LiDAR",
+      en: "LiDAR AOI",
+      pt: "AOI LiDAR",
+    },
+    abstract: {
+      id: "Batas area cakupan survei LiDAR wilayah Caraulun–Suai.",
+      en: "Coverage boundary of the LiDAR survey in Caraulun–Suai.",
+      pt: "Limite da área de cobertura do levantamento LiDAR em Caraulun–Suai.",
+    },
+    kind: "vector",
+    format: "GeoJSON",
+    coverage: {
+      id: "Caraulun–Suai",
+      en: "Caraulun–Suai",
+      pt: "Caraulun–Suai",
+    },
+    source: "Local GeoJSON",
+    status: "available",
+    metadata: {
+      crs: "EPSG:4326",
+      quality: "LiDAR survey area",
+    },
+    target: "public/data/geojson/aoi_lidar.geojson",
+  },
+
+
+  {
+    id: "dam_caraulun",
+    title: {
+      id: "Lokasi Bendungan Caraulun",
+      en: "Caraulun Dam Location",
+      pt: "Localização da Barragem de Caraulun",
+    },
+    abstract: {
+      id: "Data spasial lokasi bendungan pada wilayah Caraulun.",
+      en: "Spatial data of the dam location in Caraulun.",
+      pt: "Dados espaciais da localização da barragem em Caraulun.",
+    },
+    kind: "vector",
+    format: "GeoJSON",
+    coverage: {
+      id: "Caraulun",
+      en: "Caraulun",
+      pt: "Caraulun",
+    },
+    source: "Local GeoJSON",
+    status: "available",
+    metadata: {
+      crs: "EPSG:4326",
+    },
+    target: "public/data/geojson/dam_caraulun.geojson",
+  },
+
+  {
+    id: "dam_suai",
+    title: {
+      id: "Lokasi Bendungan Suai",
+      en: "Suai Dam Location",
+      pt: "Localização da Barragem de Suai",
+    },
+    abstract: {
+      id: "Data spasial lokasi bendungan pada wilayah Suai.",
+      en: "Spatial data of the dam location in Suai.",
+      pt: "Dados espaciais da localização da barragem em Suai.",
+    },
+    kind: "vector",
+    format: "GeoJSON",
+    coverage: {
+      id: "Suai",
+      en: "Suai",
+      pt: "Suai",
+    },
+    source: "Local GeoJSON",
+    status: "available",
+    metadata: {
+      crs: "EPSG:4326",
+    },
+    target: "public/data/geojson/dam_suai.geojson",
+  },
+
+  {
+    id: "bm",
+    title: {
+      id: "Benchmark (BM)",
+      en: "Benchmark (BM)",
+      pt: "Marco de Referência (BM)",
+    },
+    abstract: {
+      id: "Data titik kontrol geodetik benchmark.",
+      en: "Geodetic benchmark control point data.",
+      pt: "Dados de pontos de controlo geodésico benchmark.",
+    },
+    kind: "vector",
+    format: "GeoJSON",
+    coverage: {
+      id: "Caraulun–Suai",
+      en: "Caraulun–Suai",
+      pt: "Caraulun–Suai",
+    },
+    source: "Local GeoJSON",
+    status: "available",
+    metadata: {
+      crs: "EPSG:4326",
+    },
+    target: "public/data/geojson/bm.geojson",
+  },
+
+  {
+    id: "cp",
+    title: {
+      id: "Control Point (CP)",
+      en: "Control Point (CP)",
+      pt: "Ponto de Controlo (CP)",
+    },
+    abstract: {
+      id: "Data titik kontrol survei untuk referensi posisi.",
+      en: "Survey control point data for positional reference.",
+      pt: "Dados de pontos de controlo topográfico para referência posicional.",
+    },
+    kind: "vector",
+    format: "GeoJSON",
+    coverage: {
+      id: "Caraulun–Suai",
+      en: "Caraulun–Suai",
+      pt: "Caraulun–Suai",
+    },
+    source: "Local GeoJSON",
+    status: "available",
+    metadata: {
+      crs: "EPSG:4326",
+    },
+    target: "public/data/geojson/cp.geojson",
+  },
+
+  {
+    id: "contour_caraulun",
+    title: {
+      id: "Kontur Elevasi Caraulun",
+      en: "Caraulun Elevation Contours",
+      pt: "Curvas de Nível de Caraulun",
+    },
+    abstract: {
+      id: "Data garis kontur elevasi wilayah Caraulun.",
+      en: "Elevation contour lines for Caraulun.",
+      pt: "Linhas de curvas de nível da região de Caraulun.",
+    },
+    kind: "vector",
+    format: "GeoJSON",
+    coverage: {
+      id: "Caraulun",
+      en: "Caraulun",
+      pt: "Caraulun",
+    },
+    source: "Local GeoJSON",
+    status: "available",
+    metadata: {
+      crs: "EPSG:4326",
+    },
+    target: "public/data/geojson/contour_caraulun.geojson",
+  },
+
+  {
+    id: "contour_suai",
+    title: {
+      id: "Kontur Elevasi Suai",
+      en: "Suai Elevation Contours",
+      pt: "Curvas de Nível de Suai",
+    },
+    abstract: {
+      id: "Data garis kontur elevasi wilayah Suai.",
+      en: "Elevation contour lines for Suai.",
+      pt: "Linhas de curvas de nível da região de Suai.",
+    },
+    kind: "vector",
+    format: "GeoJSON",
+    coverage: {
+      id: "Suai",
+      en: "Suai",
+      pt: "Suai",
+    },
+    source: "Local GeoJSON",
+    status: "available",
+    metadata: {
+      crs: "EPSG:4326",
+    },
+    target: "public/data/geojson/contour_suai.geojson",
+  },
+
+  {
+    id: "orthophoto",
+    title: {
+      id: "Orthophoto Caraulun–Suai",
+      en: "Caraulun–Suai Project Orthophoto",
+      pt: "Ortofotografia Caraulun–Suai",
+    },
+    abstract: {
+      id: "Citra orthophoto resolusi tinggi wilayah kajian Caraulun–Suai.",
+      en: "High-resolution orthophoto imagery covering the Caraulun–Suai study area.",
+      pt: "Imagem ortofotográfica de alta resolução da área de estudo Caraulun–Suai.",
+    },
+    kind: "raster",
+    format: "XYZ Tiles (WebP)",
+    coverage: {
+      id: "Caraulun–Suai",
+      en: "Caraulun–Suai",
+      pt: "Caraulun–Suai",
+    },
+    source: "Remote XYZ tiles (R2/CDN)",
+    status: "available",
+    metadata: {
+      crs: "EPSG:3857",
+      quality: "Orthophoto tiled imagery",
+    },
+    target: "public/orthophoto/tiles/{z}/{x}/{y}.webp",
+  },
+{
+  id: "dtm",
+  title: {
+    id: "Digital Terrain Model (DTM)",
+    en: "Digital Terrain Model (DTM)",
+    pt: "Modelo Digital do Terreno (MDT)",
+  },
+  abstract: {
+    id: "Data elevasi Digital Terrain Model hasil pengolahan survei LiDAR wilayah Caraulun–Suai.",
+    en: "Digital Terrain Model elevation data derived from LiDAR survey processing in Caraulun–Suai.",
+    pt: "Dados de elevação do Modelo Digital do Terreno derivados do processamento do levantamento LiDAR em Caraulun–Suai.",
+  },
+  kind: "raster",
+  format: "XYZ Tiles (Terrarium PNG)",
+  coverage: {
+    id: "Caraulun–Suai",
+    en: "Caraulun–Suai",
+    pt: "Caraulun–Suai",
+  },
+  source: "Remote XYZ tiles (R2/CDN)",
+  status: "available",
+  metadata: {
+    crs: "EPSG:3857",
+    quality: "LiDAR-derived Digital Terrain Model",
+  },
+  target: "dtm/tiles/{z}/{x}/{y}.png (R2/CDN)",
+},
+
+];
+
+export const DATASET_BY_ID = Object.fromEntries(
+  DATASETS.map((dataset) => [dataset.id, dataset])
+) as Record<string, Dataset>;
+
+export const isAvailable = (datasetId: string) =>
+  DATASET_BY_ID[datasetId]?.status === "available";

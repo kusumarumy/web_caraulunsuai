@@ -1,0 +1,304 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
+@import "maplibre-gl/dist/maplibre-gl.css";
+@theme {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
+  --color-bg: #101820;
+  --color-panel: #151f29;
+  --color-panel-2: #1c2a36;
+  --color-stroke: #2b3b49;
+  --color-stroke-soft: #22313d;
+  --color-cyan: #f4c542;
+  --color-teal: #f4c542;
+  --color-mint: #e0ae2f;
+  --color-red: #d9273e;
+  --color-ink: #e8edf2;
+  --color-muted: #9aa8b3;
+  --color-muted2: #687986;
+  --color-warn: #f4c542;
+
+  --ease-out-soft: cubic-bezier(.22, 1, .36, 1);
+}
+
+:root {
+  --header-h: 60px;
+  --rail-w: 60px;
+  --drawer-w: 244px;
+  --module-w: 340px;
+  --left-inset: var(--rail-w);
+
+  --ink: #e8edf2;
+  color-scheme: dark;
+}
+
+/* Optional light theme */
+:root[data-theme="light"] {
+  --color-bg: #f1f3f5;
+  --color-panel: #ffffff;
+  --color-panel-2: #e9edf1;
+  --color-stroke: #d5dce2;
+  --color-stroke-soft: #e3e8ed;
+
+  --color-cyan: #b88712;
+  --color-teal: #b88712;
+  --color-mint: #d5a323;
+  --color-red: #c8233a;
+
+  --color-ink: #202a33;
+  --color-muted: #657481;
+  --color-muted2: #87939d;
+  --color-warn: #b88712;
+
+  --ink: #202a33;
+  color-scheme: light;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------------- Glass panel ---------------- */
+
+
+/* ---------------- Glass panel ---------------- */
+
+.glass-panel {
+  background: color-mix(
+    in srgb,
+    var(--color-panel) 58%,
+    transparent
+  );
+  border: 1px solid color-mix(
+    in srgb,
+    var(--color-stroke) 65%,
+    transparent
+  );
+  box-shadow:
+    0 16px 48px rgba(0, 0, 0, .20),
+    inset 0 1px 0 rgba(255, 255, 255, .08);
+  -webkit-backdrop-filter: blur(28px) saturate(1.45);
+  backdrop-filter: blur(28px) saturate(1.45);
+  isolation: isolate;
+}
+
+[data-glass="off"] .glass-panel {
+  background: var(--color-panel);
+  border-color: var(--color-stroke);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+
+/* ---------------- Topographic ornament ---------------- */
+
+.contour-ornament {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240' fill='none' stroke='%23F4C542' stroke-opacity='.055' stroke-width='1'%3E%3Cpath d='M-10 60c40-30 80 20 130-5s90-40 130-10'/%3E%3Cpath d='M-10 90c45-25 85 25 135 0s85-35 125-8'/%3E%3Cpath d='M-10 120c50-20 90 30 140 5s80-30 120-5'/%3E%3Cpath d='M-10 150c55-15 95 35 145 10s75-25 115 0'/%3E%3Cpath d='M-10 180c60-10 100 40 150 15s70-20 110 5'/%3E%3Cellipse cx='175' cy='45' rx='28' ry='14'/%3E%3Cellipse cx='175' cy='45' rx='14' ry='7'/%3E%3C/svg%3E");
+}
+
+[data-contour="off"] .contour-ornament {
+  background-image: none;
+}
+
+/* ---------------- Scrollbar ---------------- */
+
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-stroke) transparent;
+}
+
+/* ---------------- MapLibre controls ---------------- */
+
+.maplibregl-ctrl-bottom-right {
+  margin-right: 4px;
+  margin-bottom: 26px;
+}
+
+.maplibregl-ctrl-scale {
+  background: color-mix(in oklab, var(--color-panel) 88%, transparent) !important;
+  color: var(--color-ink) !important;
+  border-color: var(--color-cyan) !important;
+  font-size: 10px !important;
+}
+
+.maplibregl-ctrl-attrib {
+  background: color-mix(in oklab, var(--color-bg) 82%, transparent) !important;
+  color: var(--color-muted) !important;
+  font-size: 10px;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: var(--color-muted) !important;
+}
+
+.maplibregl-ctrl-attrib-button {
+  filter: invert(1);
+}
+
+:root[data-theme="light"] .maplibregl-ctrl-attrib-button {
+  filter: none;
+}
+
+/* ---------------- MapLibre popup ---------------- */
+
+.maplibregl-popup-content {
+  background: color-mix(in oklab, var(--color-panel) 96%, transparent) !important;
+  color: var(--color-ink);
+  border: 1px solid var(--color-stroke) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .24) !important;
+  backdrop-filter: blur(10px);
+  padding: 10px 12px !important;
+}
+
+.maplibregl-popup-tip {
+  border-top-color: var(--color-panel) !important;
+  border-bottom-color: var(--color-panel) !important;
+}
+
+.maplibregl-popup-close-button {
+  color: var(--color-muted);
+  font-size: 16px;
+  padding: 0 6px;
+}
+
+/* ---------------- Map search marker ---------------- */
+
+.profile-hover-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(244, 197, 66, .25);
+  border: 2px solid #f4c542;
+  box-shadow: 0 0 12px rgba(244, 197, 66, .55);
+}
+
+/* ---------------- Reduced motion ---------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
+
+
+/* ---------------- Appearance preferences ---------------- */
+
+/* Font scaling */
+html {
+  font-size: 16px;
+}
+
+html[data-font-size="small"] {
+  font-size: 14px;
+}
+
+html[data-font-size="normal"] {
+  font-size: 16px;
+}
+
+html[data-font-size="large"] {
+  font-size: 18px;
+}
+
+/* Density tokens */
+:root {
+  --ui-density-scale: 1;
+  --ui-density-gap: 12px;
+  --ui-density-padding: 12px;
+  --ui-density-control-height: 36px;
+}
+
+html[data-ui-density="compact"] {
+  --ui-density-scale: .82;
+  --ui-density-gap: 7px;
+  --ui-density-padding: 8px;
+  --ui-density-control-height: 30px;
+}
+
+html[data-ui-density="comfortable"] {
+  --ui-density-scale: 1;
+  --ui-density-gap: 12px;
+  --ui-density-padding: 12px;
+  --ui-density-control-height: 36px;
+}
+
+html[data-ui-density="spacious"] {
+  --ui-density-scale: 1.18;
+  --ui-density-gap: 17px;
+  --ui-density-padding: 17px;
+  --ui-density-control-height: 43px;
+}
+
+/* Animation enabled */
+html[data-animations="on"] button,
+html[data-animations="on"] a,
+html[data-animations="on"] [role="button"],
+html[data-animations="on"] input,
+html[data-animations="on"] select,
+html[data-animations="on"] .glass-panel {
+  transition:
+    background-color .22s ease,
+    border-color .22s ease,
+    color .22s ease,
+    opacity .22s ease,
+    transform .22s ease,
+    box-shadow .22s ease;
+}
+
+/* Animation disabled */
+html[data-animations="off"] *,
+html[data-animations="off"] *::before,
+html[data-animations="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* PANEL TRANSITIONS */
+.ui-animated-panel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 260ms cubic-bezier(.22, 1, .36, 1),
+    transform 260ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.ui-animated-panel[data-state="closed"] {
+  opacity: 0;
+  transform: translateY(8px) scale(.985);
+  pointer-events: none;
+}
+
+html[data-animations="off"] .ui-animated-panel {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* MapLibre canvas container correction */
+.maplibregl-map .maplibregl-canvas-container {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}

@@ -1,0 +1,25 @@
+node_modules/
+.next/
+out/
+.env*.local
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+data/**/*.tif
+data/**/*.ecw
+data/**/*.pmtiles
+/public/maplibre/
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Build artifacts
+*.tsbuildinfo
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Build artifacts
+*.tsbuildinfo
