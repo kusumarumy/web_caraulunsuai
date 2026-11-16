@@ -409,7 +409,7 @@ async function fetchProjectTile(
   }
 
   const url = `${R2}/dtm/tiles/${zoom}/${x}/${y}.png`;
-  return queryClient.fetchQuery({
+  const blob = await queryClient.fetchQuery({
     queryKey: ["terrain-dem-tile", url],
     staleTime: Infinity,
     queryFn: async () => {
@@ -457,10 +457,30 @@ async function fetchProjectTile(
           `Tile DTM ${zoom}/${x}/${y} bukan PNG Terrarium yang valid.`
         );
       }
-      onSourceStatus?.("reachable");
       return blob;
     },
   });
+  onSourceStatus?.("reachable");
+  return blob;
+}
+
+export async function verifyProjectTerrainSource(
+  queryClient: QueryClient,
+  onSourceStatus?: TerrainSourceStatusCallback
+): Promise<void> {
+  const [west, south, east, north] = TERRAIN_AOI_BOUNDS;
+  const tile = lngLatToTile(
+    (west + east) / 2,
+    (south + north) / 2,
+    TERRAIN_ANALYSIS_ZOOM
+  );
+  await fetchProjectTile(
+    queryClient,
+    tile.x,
+    tile.y,
+    TERRAIN_ANALYSIS_ZOOM,
+    onSourceStatus
+  );
 }
 
 async function loadProjectGrid(

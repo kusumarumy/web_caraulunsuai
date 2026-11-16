@@ -10,15 +10,26 @@ import { area as turfArea, length as turfLength } from "@turf/turf";
 import type { Feature } from "geojson";
 
 import { REGION } from "@/lib/config";
-import { BASEMAPS, isBasemapUsable, type Basemap } from "@/lib/basemaps";
+import {
+  BASEMAPS,
+  isBasemapUsable,
+  isTerrainUsable,
+  TERRAINS,
+  type Basemap,
+} from "@/lib/basemaps";
 import { AVAILABLE_LAYERS, LAYER_BY_ID } from "@/lib/layers";
 import {
   CLICKABLE_LAYER_IDS, SEL_SOURCE, USABLE_TERRAINS,
   applySky, applyTerrain, buildStyle, fetchGeoJSON, hillshadePaint, registerProtocols,
 } from "@/lib/map";
 import { MeasureControl, type ProfileSample } from "@/lib/spatial/measure";
+import {
+  TerrainSourceError,
+  verifyProjectTerrainSource,
+} from "@/lib/spatial/terrainAnalysis";
 import { translate } from "@/lib/i18n";
 import { useMapStore } from "@/stores/mapStore";
+import { useTerrainAnalysisStore } from "@/stores/terrainAnalysisStore";
 import { useLayerStore } from "@/stores/layerStore";
 import { useInterfaceStore, type SelectedFeature } from "@/stores/interfaceStore";
 import { useMapInstance } from "@/hooks/useMap";
@@ -189,6 +200,34 @@ export default function MapCanvas() {
   const qc = useQueryClient();
   const [profile, setProfile] = useState<ProfileData | null>(null);
 
+  const verifySelectedProjectTerrain = () => {
+    const mapState = useMapStore.getState();
+    if (
+      mapState.terrain !== "project" ||
+      !isTerrainUsable(TERRAINS.project)
+    ) {
+      return;
+    }
+
+    const analysis = useTerrainAnalysisStore.getState();
+    if (
+      analysis.sourceStatus !== "unverified" &&
+      analysis.sourceStatus !== "unavailable"
+    ) {
+      return;
+    }
+
+    analysis.setSourceStatus("checking");
+    void verifyProjectTerrainSource(
+      qc,
+      (status) => useTerrainAnalysisStore.getState().setSourceStatus(status)
+    ).catch((error: unknown) => {
+      useTerrainAnalysisStore.getState().setSourceStatus("unavailable");
+      if (!(error instanceof TerrainSourceError)) {
+        console.error("Gagal memverifikasi tile DTM proyek:", error);
+      }
+    });
+  };
 
 const ensureLoaded = useRef<
   (map: MLMap, id: string) => Promise<void>
@@ -327,6 +366,7 @@ map.on("style.load", () => {
     state.terrain,
     state.exaggeration
   );
+  verifySelectedProjectTerrain();
 
   if (waitingForInitialStyleSwitch) return;
 
@@ -343,6 +383,7 @@ map.on("style.load", () => {
       applySky(map);
       const s = useMapStore.getState();
       applyTerrain(map, s.viewMode === "3d", s.terrain, s.exaggeration);
+      verifySelectedProjectTerrain();
 
       // Pemuatan GeoJSON sudah ditangani handler "style.load" (selalu terpicu sebelum "load").
 
@@ -506,6 +547,9 @@ return () => {
         if (!map || !isStyleParsed(map)) return;
         if (s.viewMode !== p.viewMode || s.terrain !== p.terrain || s.exaggeration !== p.exaggeration) {
           applyTerrain(map, s.viewMode === "3d", s.terrain, s.exaggeration);
+        }
+        if (s.viewMode !== p.viewMode || s.terrain !== p.terrain) {
+          verifySelectedProjectTerrain();
         }
         if (s.viewMode !== p.viewMode) {
           map.easeTo({ pitch: s.viewMode === "3d" ? Math.max(map.getPitch(), REGION.pitch3d) : 0, duration: 900 });
