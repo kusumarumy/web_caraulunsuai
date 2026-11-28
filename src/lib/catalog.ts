@@ -223,34 +223,33 @@ export const DATASETS: Dataset[] = [
     },
     target: "public/data/geojson/contour_suai.geojson",
   },
-
   {
-    id: "orthophoto",
-    title: {
-      id: "Orthophoto Caraulun–Suai",
-      en: "Caraulun–Suai Project Orthophoto",
-      pt: "Ortofotografia Caraulun–Suai",
-    },
-    abstract: {
-      id: "Citra orthophoto resolusi tinggi wilayah kajian Caraulun–Suai.",
-      en: "High-resolution orthophoto imagery covering the Caraulun–Suai study area.",
-      pt: "Imagem ortofotográfica de alta resolução da área de estudo Caraulun–Suai.",
-    },
-    kind: "raster",
-    format: "XYZ Tiles (WebP)",
-    coverage: {
-      id: "Caraulun–Suai",
-      en: "Caraulun–Suai",
-      pt: "Caraulun–Suai",
-    },
-    source: "Remote XYZ tiles (R2/CDN)",
-    status: "available",
-    metadata: {
-      crs: "EPSG:3857",
-      quality: "Orthophoto tiled imagery",
-    },
-    target: "public/orthophoto/tiles/{z}/{x}/{y}.webp",
+  id: "orthophoto_all",
+  title: {
+    id: "Orthophoto All Caraulun–Suai",
+    en: "Caraulun–Suai Full Orthophoto",
+    pt: "Ortofotografia Completa Caraulun–Suai",
   },
+  abstract: {
+    id: "Citra orthophoto gabungan cakupan penuh wilayah Caraulun–Suai.",
+    en: "Full-coverage orthophoto imagery for the Caraulun–Suai region.",
+    pt: "Imagem ortofotográfica de cobertura completa da região Caraulun–Suai.",
+  },
+  kind: "raster",
+  format: "XYZ Tiles (WebP)",
+  coverage: {
+    id: "Caraulun–Suai",
+    en: "Caraulun–Suai",
+    pt: "Caraulun–Suai",
+  },
+  source: "Remote XYZ tiles (R2/CDN)",
+  status: "available",
+  metadata: {
+    crs: "EPSG:3857",
+    quality: "Full coverage orthophoto imagery",
+  },
+  target: "orthophoto-all/tiles/{z}/{x}/{y}.webp",
+},
 {
   id: "dtm",
   title: {
