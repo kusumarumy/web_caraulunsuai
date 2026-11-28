@@ -70,6 +70,22 @@ export const BASEMAPS: Basemap[] = [
     swatch: "linear-gradient(135deg,#3e4a34,#6d7650 50%,#a39a78)",
     datasetId: "orthophoto",
   },
+  {
+  id: "ortho_all",
+  name: {
+    id: "Foto Udara All",
+    en: "Full Orthophoto",
+    pt: "Ortofotografia Completa",
+  },
+  tiles: [
+    `${R2}/orthophoto-all/tiles/{z}/{x}/{y}.webp`,
+  ],
+  attribution: "Orthophoto © GeoLandscape Caraulun–Suai",
+  minzoom: 11,
+  maxzoom: 20,
+  swatch: "linear-gradient(135deg,#354b38,#78905c 50%,#c2ad80)",
+  datasetId: "orthophoto_all",
+},
 ];
 
 export const isBasemapUsable = (b: Basemap) =>
