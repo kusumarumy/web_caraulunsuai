@@ -225,11 +225,11 @@ export const DATASETS: Dataset[] = [
   },
   
   {
-    id: "contour_area",
-    title: {
-      id: "Kontur Area",
-      en: "Area Contours",
-      pt: "Curvas de Nível da Área",
+    id: "kontur_area",
+  title: {
+    id: "Kontur Area",
+    en: "Area Contours",
+    pt: "Curvas de Nível da Área",
     },
     abstract: {
       id: "Data garis kontur elevasi yang mencakup keseluruhan area survei Caraulun–Suai.",
@@ -243,13 +243,13 @@ export const DATASETS: Dataset[] = [
       en: "Caraulun–Suai",
       pt: "Caraulun–Suai",
     },
-    source: "Local GeoJSON",
+    source: "Cloudflare R2",
     status: "available",
     metadata: {
       crs: "EPSG:4326",
       quality: "Elevation contour lines for the full survey area",
     },
-    target: "public/data/geojson/contour_area.geojson",
+    target: "vektor/kontur_area.geojson",
   },
 
   {
