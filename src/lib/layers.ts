@@ -175,8 +175,8 @@ export const LAYERS: LayerDef[] = [
     datasetId: "kontur_area",
     group: "terrain",
     name: {
-      id: "Kontur Area",
-      en: "Area Contours",
+      id: "Kontur Elevasi Area",
+      en: "Area Elevation Contours",
       pt: "Curvas de Nível da Área",
     },
     kind: "line",
