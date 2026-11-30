@@ -5,8 +5,12 @@ import type {
   LocalizedText,
 } from "@/types/layer";
 import { isAvailable } from "./catalog";
+import { R2 } from "./config";
 
 const vec = (name: string) => `/data/geojson/${name}`;
+
+const r2 = (path: string) =>
+  R2 ? `${R2}/${path}` : "";
 
 export const LAYER_GROUPS: {
   id: LayerGroupId;
@@ -167,8 +171,8 @@ export const LAYERS: LayerDef[] = [
     },
   },
   {
-    id: "contour_area",
-    datasetId: "contour_area",
+    id: "kontur_area",
+    datasetId: "kontur_area",
     group: "terrain",
     name: {
       id: "Kontur Area",
@@ -178,7 +182,7 @@ export const LAYERS: LayerDef[] = [
     kind: "line",
     source: {
       type: "geojson",
-      url: vec("contour_area.geojson"),
+      url: r2("vektor/kontur_area.geojson"),
     },
     paint: {
       "line-color": "#A78BFA",
