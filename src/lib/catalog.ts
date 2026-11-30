@@ -223,6 +223,35 @@ export const DATASETS: Dataset[] = [
     },
     target: "public/data/geojson/contour_suai.geojson",
   },
+  
+  {
+    id: "contour_area",
+    title: {
+      id: "Kontur Area",
+      en: "Area Contours",
+      pt: "Curvas de Nível da Área",
+    },
+    abstract: {
+      id: "Data garis kontur elevasi yang mencakup keseluruhan area survei Caraulun–Suai.",
+      en: "Elevation contour line data covering the entire Caraulun–Suai survey area.",
+      pt: "Dados de curvas de nível que abrangem toda a área de levantamento Caraulun–Suai.",
+    },
+    kind: "vector",
+    format: "GeoJSON",
+    coverage: {
+      id: "Caraulun–Suai",
+      en: "Caraulun–Suai",
+      pt: "Caraulun–Suai",
+    },
+    source: "Local GeoJSON",
+    status: "available",
+    metadata: {
+      crs: "EPSG:4326",
+      quality: "Elevation contour lines for the full survey area",
+    },
+    target: "public/data/geojson/contour_area.geojson",
+  },
+
   {
   id: "orthophoto_all",
   title: {
