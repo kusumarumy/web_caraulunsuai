@@ -166,7 +166,34 @@ export const LAYERS: LayerDef[] = [
       shape: "line",
     },
   },
-
+  {
+    id: "contour_area",
+    datasetId: "contour_area",
+    group: "terrain",
+    name: {
+      id: "Kontur Area",
+      en: "Area Contours",
+      pt: "Curvas de Nível da Área",
+    },
+    kind: "line",
+    source: {
+      type: "geojson",
+      url: vec("contour_area.geojson"),
+    },
+    paint: {
+      "line-color": "#A78BFA",
+      "line-width": 1,
+      "line-opacity": 0.7,
+    },
+    opacityProp: "line-opacity",
+    opacity: 0.7,
+    defaultOn: false,
+    clickable: true,
+    legend: {
+      color: "#A78BFA",
+      shape: "line",
+    },
+  },
   // ----------------------------------------
   // SURVEY CONTROL POINTS
   // ----------------------------------------
