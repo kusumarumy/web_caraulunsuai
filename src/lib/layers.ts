@@ -10,7 +10,7 @@ import { R2 } from "./config";
 const vec = (name: string) => `/data/geojson/${name}`;
 
 const r2 = (path: string) =>
-  R2 ? `${R2}/${path}` : "";
+  R2 ? `${R2}/${path.replace(/^\/+/, "")}` : "";
 
 export const LAYER_GROUPS: {
   id: LayerGroupId;
