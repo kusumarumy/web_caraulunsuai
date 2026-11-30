@@ -194,7 +194,7 @@ export const DATASETS: Dataset[] = [
     metadata: {
       crs: "EPSG:4326",
     },
-    target: "public/data/geojson/contour_caraulun.geojson",
+    target: "vektor/kontur_area.geojson",
   },
 
   {
