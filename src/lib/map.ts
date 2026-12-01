@@ -89,14 +89,26 @@ export function buildStyle(opts: {
       ? b.id === "sat" || b.id === "ortho"
       : b.id === opts.basemap;
 
-  layers.push({
-    id: `bm_${b.id}`,
-    type: "raster",
-    source: `bm_${b.id}`,
-    layout: {
-      visibility: visible ? "visible" : "none",
-    },
-  });
+
+layers.push({
+  id: `bm_${b.id}`,
+  type: "raster",
+  source: `bm_${b.id}`,
+  layout: {
+    visibility: visible ? "visible" : "none",
+  },
+  paint: {
+    // Hilangkan efek transisi antar-tile
+    "raster-fade-duration": 0,
+
+    // Rendering raster lebih konsisten
+    "raster-resampling": "linear",
+
+    // Pastikan raster tidak mengalami perubahan opacity
+    "raster-opacity": 1,
+  },
+});
+
 }
   for (const t of USABLE_TERRAINS) {
     const dem = {
