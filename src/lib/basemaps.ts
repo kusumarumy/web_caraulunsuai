@@ -92,7 +92,7 @@ export const isBasemapUsable = (b: Basemap) =>
   (b.tiles.length > 0 || !!b.styleUrl) &&
   (!b.datasetId || (!!R2 && isAvailable(b.datasetId)));
 
-export const DEFAULT_BASEMAP = "sat";
+export const DEFAULT_BASEMAP = "ortho_all";
 
 export interface TerrainOption {
   id: "global" | "project";
