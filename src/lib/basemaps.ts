@@ -78,7 +78,7 @@ export const BASEMAPS: Basemap[] = [
     pt: "Ortofotografia Completa",
   },
   tiles: [
-    `${R2}/orthophoto-all/tiles/{z}/{x}/{y}.webp`,
+    `${R2}/orthophoto-all/{z}/{x}/{y}.webp`,
   ],
   attribution: "Orthophoto © GeoLandscape Caraulun–Suai",
   minzoom: 11,
