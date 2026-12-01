@@ -82,9 +82,9 @@ export function buildStyle(opts: {
     ...(b.maxzoom != null ? { maxzoom: b.maxzoom } : {}),
   };
 
-  const visible =
+const visible =
   opts.basemap === "ortho_all"
-    ? b.id === "sat" || b.id === "ortho_all"
+    ? b.id === "sat"
     : opts.basemap === "ortho"
       ? b.id === "sat" || b.id === "ortho"
       : b.id === opts.basemap;
