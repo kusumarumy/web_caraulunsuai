@@ -631,13 +631,16 @@ return () => {
 
         if (!target.styleUrl && !previous?.styleUrl) {
           const isOrthoMode = s.basemap === "ortho";
+const isOrthoAllMode = s.basemap === "ortho_all";
 
-          BASEMAPS
-            .filter((b) => isBasemapUsable(b) && !b.styleUrl)
-            .forEach((b) => {
-              const visible = isOrthoMode
-                ? b.id === "sat" || b.id === "ortho"
-                : b.id === s.basemap;
+BASEMAPS
+  .filter((b) => isBasemapUsable(b) && !b.styleUrl)
+  .forEach((b) => {
+    const visible = isOrthoAllMode
+      ? b.id === "sat" || b.id === "ortho_all"
+      : isOrthoMode
+        ? b.id === "sat" || b.id === "ortho"
+        : b.id === s.basemap;
 
               const layerId = `bm_${b.id}`;
 
