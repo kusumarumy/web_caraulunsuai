@@ -84,11 +84,10 @@ export function buildStyle(opts: {
 
 const visible =
   opts.basemap === "ortho_all"
-    ? b.id === "sat"
+    ? b.id === "sat" || b.id === "ortho_all"
     : opts.basemap === "ortho"
       ? b.id === "sat" || b.id === "ortho"
       : b.id === opts.basemap;
-
 
 layers.push({
   id: `bm_${b.id}`,
