@@ -1,4 +1,3 @@
-
 import type {
   LayerDef,
   LayerGroupId,
@@ -320,10 +319,6 @@ export const LAYERS: LayerDef[] = [
     },
   },
 ];
-
-// ==========================================
-// LAYER INDEX & AVAILABILITY
-// ==========================================
 
 export const LAYER_BY_ID: Record<string, LayerDef> =
   Object.fromEntries(
