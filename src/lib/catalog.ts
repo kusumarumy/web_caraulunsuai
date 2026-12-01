@@ -330,7 +330,7 @@ export const DATASETS: Dataset[] = [
     crs: "EPSG:3857",
     quality: "LiDAR-derived Digital Terrain Model",
   },
-  target: "dtm/tiles/{z}/{x}/{y}.png (R2/CDN)",
+  target: "dtm-all/{z}/{x}/{y}.png (R2/CDN)",
 },
 
 ];
