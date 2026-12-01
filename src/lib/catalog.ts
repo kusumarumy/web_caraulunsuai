@@ -251,7 +251,33 @@ export const DATASETS: Dataset[] = [
     },
     target: "vektor/kontur_area.geojson",
   },
-
+{
+  id: "orthophoto",
+  title: {
+    id: "Orthophoto Caraulun–Suai",
+    en: "Caraulun–Suai Orthophoto",
+    pt: "Ortofotografia Caraulun–Suai",
+  },
+  abstract: {
+    id: "Citra orthophoto wilayah survei Caraulun–Suai.",
+    en: "Orthophoto imagery of the Caraulun–Suai survey area.",
+    pt: "Imagem ortofotográfica da área de levantamento Caraulun–Suai.",
+  },
+  kind: "raster",
+  format: "XYZ Tiles (WebP)",
+  coverage: {
+    id: "Caraulun–Suai",
+    en: "Caraulun–Suai",
+    pt: "Caraulun–Suai",
+  },
+  source: "Remote XYZ tiles (R2/CDN)",
+  status: "available",
+  metadata: {
+    crs: "EPSG:3857",
+    quality: "Orthophoto imagery",
+  },
+  target: "orthophoto/tiles/{z}/{x}/{y}.webp",
+},
   {
   id: "orthophoto_all",
   title: {
@@ -277,7 +303,7 @@ export const DATASETS: Dataset[] = [
     crs: "EPSG:3857",
     quality: "Full coverage orthophoto imagery",
   },
-  target: "orthophoto-all/tiles/{z}/{x}/{y}.webp",
+  target: "orthophoto-all/{z}/{x}/{y}.webp",
 },
 {
   id: "dtm",
