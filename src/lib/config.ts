@@ -10,7 +10,7 @@ export const REGION = {
   name: "Caraulun–Suai, Timor-Leste",
   bounds: [125.12, -9.42, 125.82, -8.04] as [number, number, number, number],
   center: [125.705, -9.03] as [number, number],
-  zoom: 10.5,
+  zoom: 12,
   pitch3d: 60,
   maxPitch: 85,
 
