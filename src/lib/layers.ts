@@ -9,7 +9,7 @@ import { R2 } from "./config";
 
 const vec = (name: string) =>
   R2
-    ? `${R2}/caraulunsuai-dataset/vektor/${name}`
+    ? `${R2}/vektor/${name}`
     : "";
 
 export const LAYER_GROUPS: {
