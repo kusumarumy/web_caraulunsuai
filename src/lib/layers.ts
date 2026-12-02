@@ -27,6 +27,24 @@ export const LAYER_GROUPS: {
     color: "#C084FC",
   },
   {
+  id: "buildings",
+  name: {
+    id: "Bangunan",
+    en: "Buildings",
+    pt: "Edifícios",
+  },
+  color: "#D6A77A",
+},
+{
+  id: "landcover",
+  name: {
+    id: "Tutupan Lahan",
+    en: "Landcover",
+    pt: "Cobertura do Solo",
+  },
+  color: "#65A30D",
+},
+  {
     id: "terrain",
     name: {
       id: "Topografi",
@@ -108,6 +126,294 @@ export const LAYERS: LayerDef[] = [
       color: "#F59E0B",
       shape: "line",
     },
+  },
+
+  // ----------------------------------------
+  // BUILDINGS
+  // ----------------------------------------
+
+  {
+    id: "bangunan",
+    datasetId: "bangunan",
+    group: "buildings",
+    name: {
+      id: "Bangunan",
+      en: "Buildings",
+      pt: "Edifícios",
+    },
+    kind: "fill",
+    source: {
+      type: "geojson",
+      url: vec("bangunan.geojson"),
+    },
+    paint: {
+      "fill-color": "#D6A77A",
+      "fill-opacity": 0.8,
+      "fill-outline-color": "#8B5E3C",
+    },
+    opacityProp: "fill-opacity",
+    opacity: 0.8,
+    defaultOn: false,
+    clickable: true,
+    legend: {
+      color: "#D6A77A",
+      shape: "fill",
+    },
+  },
+
+  // ----------------------------------------
+  // LANDCOVER
+  // ----------------------------------------
+
+  {
+    id: "ground",
+    datasetId: "ground",
+    group: "landcover",
+    name: {
+      id: "Tanah Terbuka",
+      en: "Ground",
+      pt: "Solo Exposto",
+    },
+    kind: "fill",
+    source: {
+      type: "geojson",
+      url: vec("ground.geojson"),
+    },
+    paint: {
+      "fill-color": "#B8A58A",
+      "fill-opacity": 0.75,
+      "fill-outline-color": "#8C7860",
+    },
+    opacityProp: "fill-opacity",
+    opacity: 0.75,
+    defaultOn: false,
+    clickable: true,
+    legend: { color: "#B8A58A", shape: "fill" },
+  },
+  {
+    id: "highveg",
+    datasetId: "highveg",
+    group: "landcover",
+    name: {
+      id: "Vegetasi Tinggi",
+      en: "High Vegetation",
+      pt: "Vegetação Alta",
+    },
+    kind: "fill",
+    source: {
+      type: "geojson",
+      url: vec("highveg.geojson"),
+    },
+    paint: {
+      "fill-color": "#166534",
+      "fill-opacity": 0.8,
+      "fill-outline-color": "#14532D",
+    },
+    opacityProp: "fill-opacity",
+    opacity: 0.8,
+    defaultOn: false,
+    clickable: true,
+    legend: { color: "#166534", shape: "fill" },
+  },
+  {
+    id: "lowveg",
+    datasetId: "lowveg",
+    group: "landcover",
+    name: {
+      id: "Vegetasi Rendah",
+      en: "Low Vegetation",
+      pt: "Vegetação Baixa",
+    },
+    kind: "fill",
+    source: {
+      type: "geojson",
+      url: vec("lowveg.geojson"),
+    },
+    paint: {
+      "fill-color": "#84CC16",
+      "fill-opacity": 0.8,
+      "fill-outline-color": "#4D7C0F",
+    },
+    opacityProp: "fill-opacity",
+    opacity: 0.8,
+    defaultOn: false,
+    clickable: true,
+    legend: { color: "#84CC16", shape: "fill" },
+  },
+  {
+    id: "palmtree",
+    datasetId: "palmtree",
+    group: "landcover",
+    name: {
+      id: "Pohon Palem",
+      en: "Palm Trees",
+      pt: "Palmeiras",
+    },
+    kind: "fill",
+    source: {
+      type: "geojson",
+      url: vec("palmtree.geojson"),
+    },
+    paint: {
+      "fill-color": "#0F766E",
+      "fill-opacity": 0.8,
+      "fill-outline-color": "#115E59",
+    },
+    opacityProp: "fill-opacity",
+    opacity: 0.8,
+    defaultOn: false,
+    clickable: true,
+    legend: { color: "#0F766E", shape: "fill" },
+  },
+  {
+    id: "ricefield",
+    datasetId: "ricefield",
+    group: "landcover",
+    name: {
+      id: "Persawahan",
+      en: "Rice Fields",
+      pt: "Campos de Arroz",
+    },
+    kind: "fill",
+    source: {
+      type: "geojson",
+      url: vec("ricefield.geojson"),
+    },
+    paint: {
+      "fill-color": "#A3E635",
+      "fill-opacity": 0.8,
+      "fill-outline-color": "#65A30D",
+    },
+    opacityProp: "fill-opacity",
+    opacity: 0.8,
+    defaultOn: false,
+    clickable: true,
+    legend: { color: "#A3E635", shape: "fill" },
+  },
+  {
+    id: "river",
+    datasetId: "river",
+    group: "landcover",
+    name: {
+      id: "Sungai",
+      en: "Rivers",
+      pt: "Rios",
+    },
+    kind: "fill",
+    source: {
+      type: "geojson",
+      url: vec("river.geojson"),
+    },
+    paint: {
+      "fill-color": "#38BDF8",
+      "fill-opacity": 0.8,
+      "fill-outline-color": "#0284C7",
+    },
+    opacityProp: "fill-opacity",
+    opacity: 0.8,
+    defaultOn: false,
+    clickable: true,
+    legend: { color: "#38BDF8", shape: "fill" },
+  },
+  {
+    id: "road",
+    datasetId: "road",
+    group: "landcover",
+    name: {
+      id: "Jalan",
+      en: "Roads",
+      pt: "Estradas",
+    },
+    kind: "fill",
+    source: {
+      type: "geojson",
+      url: vec("road.geojson"),
+    },
+    paint: {
+      "fill-color": "#F97316",
+      "fill-opacity": 0.8,
+      "fill-outline-color": "#C2410C",
+    },
+    opacityProp: "fill-opacity",
+    opacity: 0.8,
+    defaultOn: false,
+    clickable: true,
+    legend: { color: "#F97316", shape: "fill" },
+  },
+  {
+    id: "sugarcane",
+    datasetId: "sugarcane",
+    group: "landcover",
+    name: {
+      id: "Tebu",
+      en: "Sugarcane",
+      pt: "Cana-de-Açúcar",
+    },
+    kind: "fill",
+    source: {
+      type: "geojson",
+      url: vec("sugarcane.geojson"),
+    },
+    paint: {
+      "fill-color": "#D9F99D",
+      "fill-opacity": 0.8,
+      "fill-outline-color": "#84CC16",
+    },
+    opacityProp: "fill-opacity",
+    opacity: 0.8,
+    defaultOn: false,
+    clickable: true,
+    legend: { color: "#D9F99D", shape: "fill" },
+  },
+  {
+    id: "urban",
+    datasetId: "urban",
+    group: "landcover",
+    name: {
+      id: "Area Terbangun",
+      en: "Urban Area",
+      pt: "Área Urbana",
+    },
+    kind: "fill",
+    source: {
+      type: "geojson",
+      url: vec("urban.geojson"),
+    },
+    paint: {
+      "fill-color": "#A1A1AA",
+      "fill-opacity": 0.8,
+      "fill-outline-color": "#52525B",
+    },
+    opacityProp: "fill-opacity",
+    opacity: 0.8,
+    defaultOn: false,
+    clickable: true,
+    legend: { color: "#A1A1AA", shape: "fill" },
+  },
+  {
+    id: "waterbody",
+    datasetId: "waterbody",
+    group: "landcover",
+    name: {
+      id: "Badan Air",
+      en: "Water Bodies",
+      pt: "Massas de Água",
+    },
+    kind: "fill",
+    source: {
+      type: "geojson",
+      url: vec("waterbody.geojson"),
+    },
+    paint: {
+      "fill-color": "#2563EB",
+      "fill-opacity": 0.8,
+      "fill-outline-color": "#1D4ED8",
+    },
+    opacityProp: "fill-opacity",
+    opacity: 0.8,
+    defaultOn: false,
+    clickable: true,
+    legend: { color: "#2563EB", shape: "fill" },
   },
 
   // ----------------------------------------
