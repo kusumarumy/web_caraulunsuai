@@ -1,3 +1,4 @@
+
 import type {
   LayerDef,
   LayerGroupId,
@@ -7,7 +8,9 @@ import { isAvailable } from "./catalog";
 import { R2 } from "./config";
 
 const vec = (name: string) =>
-  R2 ? `${R2}/caraulunsuai-dataset/vektor/${name}` : "";
+  R2
+    ? `${R2}/caraulunsuai-dataset/vektor/${name}`
+    : "";
 
 export const LAYER_GROUPS: {
   id: LayerGroupId;
@@ -51,60 +54,61 @@ export const LAYER_GROUPS: {
     color: "#FB923C",
   },
 ];
+
 export const LAYERS: LayerDef[] = [
   {
-  id: "aoi_fotoudara",
-  datasetId: "aoi_fotoudara",
-  group: "aoi",
-  name: {
-    id: "AOI Foto Udara",
-    en: "Aerial Photography AOI",
-    pt: "AOI de Fotografia Aérea",
+    id: "aoi_fotoudara",
+    datasetId: "aoi_fotoudara",
+    group: "aoi",
+    name: {
+      id: "AOI Foto Udara",
+      en: "Aerial Photography AOI",
+      pt: "AOI de Fotografia Aérea",
+    },
+    kind: "line",
+    source: {
+      type: "geojson",
+      url: vec("aoi_fotoudara.geojson"),
+    },
+    paint: {
+      "line-color": "#C084FC",
+      "line-width": 2.5,
+      "line-dasharray": [3, 2],
+    },
+    defaultOn: true,
+    clickable: true,
+    legend: {
+      color: "#C084FC",
+      shape: "line",
+    },
   },
-  kind: "line",
-  source: {
-    type: "geojson",
-    url: vec("aoi_fotoudara.geojson"),
-  },
-  paint: {
-    "line-color": "#C084FC",
-    "line-width": 2.5,
-    "line-dasharray": [3, 2],
-  },
-  defaultOn: true,
-  clickable: true,
-  legend: {
-    color: "#C084FC",
-    shape: "line",
-  },
-},
 
-{
-  id: "aoi_lidar",
-  datasetId: "aoi_lidar",
-  group: "aoi",
-  name: {
-    id: "AOI LiDAR",
-    en: "LiDAR AOI",
-    pt: "AOI LiDAR",
+  {
+    id: "aoi_lidar",
+    datasetId: "aoi_lidar",
+    group: "aoi",
+    name: {
+      id: "AOI LiDAR",
+      en: "LiDAR AOI",
+      pt: "AOI LiDAR",
+    },
+    kind: "line",
+    source: {
+      type: "geojson",
+      url: vec("aoi_lidar.geojson"),
+    },
+    paint: {
+      "line-color": "#F59E0B",
+      "line-width": 2.5,
+      "line-dasharray": [3, 2],
+    },
+    defaultOn: true,
+    clickable: true,
+    legend: {
+      color: "#F59E0B",
+      shape: "line",
+    },
   },
-  kind: "line",
-  source: {
-    type: "geojson",
-    url: vec("aoi_lidar.geojson"),
-  },
-  paint: {
-    "line-color": "#F59E0B",
-    "line-width": 2.5,
-    "line-dasharray": [3, 2],
-  },
-  defaultOn: true,
-  clickable: true,
-  legend: {
-    color: "#F59E0B",
-    shape: "line",
-  },
-},
 
   // ----------------------------------------
   // TOPOGRAPHY
@@ -167,6 +171,7 @@ export const LAYERS: LayerDef[] = [
       shape: "line",
     },
   },
+
   {
     id: "kontur_area",
     datasetId: "kontur_area",
@@ -179,7 +184,7 @@ export const LAYERS: LayerDef[] = [
     kind: "line",
     source: {
       type: "geojson",
-      url: r2("vektor/kontur_area.geojson"),
+      url: vec("kontur_area.geojson"),
     },
     paint: {
       "line-color": "#A78BFA",
@@ -195,6 +200,7 @@ export const LAYERS: LayerDef[] = [
       shape: "line",
     },
   },
+
   // ----------------------------------------
   // SURVEY CONTROL POINTS
   // ----------------------------------------
