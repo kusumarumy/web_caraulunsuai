@@ -1,8 +1,10 @@
+
 import type { Lang } from "@/lib/i18n";
 
 export type LocalizedText = Record<Lang, string>;
 export type DatasetStatus = "available" | "processing" | "pending";
 export type DatasetKind = "vector" | "raster" | "terrain" | "model3d";
+
 export interface DatasetMetadata {
   owner?: string;
   created?: string;
@@ -14,6 +16,7 @@ export interface DatasetMetadata {
   quality?: string;
   year?: string;
 }
+
 export interface Dataset {
   id: string;
   title: LocalizedText;
@@ -31,13 +34,19 @@ export type LayerGroupId =
   | "aoi"
   | "admin"
   | "terrain"
-  //| "hydrology"
-  //| "landcover"
-  //| "landuse"
+  | "landcover"
+  | "landuse"
   | "infrastructure"
   | "buildings"
   | "survey";
-export type LayerKind = "fill" | "line" | "circle" | "raster" | "fill-extrusion";
+
+export type LayerKind =
+  | "fill"
+  | "line"
+  | "circle"
+  | "raster"
+  | "fill-extrusion";
+
 export type LayerSource =
   | { type: "geojson"; url: string }
   | { type: "pmtiles"; url: string; sourceLayer: string }
@@ -48,6 +57,7 @@ export type LayerSource =
       maxzoom?: number;
       bounds?: [number, number, number, number];
     };
+
 export interface LayerDef {
   id: string;
   datasetId: string;
@@ -62,5 +72,8 @@ export interface LayerDef {
   clickable?: boolean;
   titleField?: string;
   label?: { field: string; size?: number; minzoom?: number };
-  legend: { color: string; shape: "line" | "fill" | "circle" | "raster" };
+  legend: {
+    color: string;
+    shape: "line" | "fill" | "circle" | "raster";
+  };
 }
