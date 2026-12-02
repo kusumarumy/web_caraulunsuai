@@ -1,10 +1,13 @@
+
 import type { Dataset } from "@/types/layer";
 import { R2 } from "./config";
 
-const r2 = (path: string) => (R2 ? `${R2}/${path}` : "");
+const r2 = (path: string) =>
+  R2
+    ? `${R2}/caraulunsuai-dataset/${path.replace(/^\/+/, "")}`
+    : "";
 
 export const DATASETS: Dataset[] = [
-  
   {
     id: "aoi_fotoudara",
     title: {
@@ -24,13 +27,13 @@ export const DATASETS: Dataset[] = [
       en: "Caraulun–Suai",
       pt: "Caraulun–Suai",
     },
-    source: "Local GeoJSON",
+    source: "Cloudflare R2",
     status: "available",
     metadata: {
       crs: "EPSG:4326",
       quality: "Aerial photography survey area",
     },
-    target: "public/data/geojson/aoi_fotoudara.geojson",
+    target: "vektor/aoi_fotoudara.geojson",
   },
 
   {
@@ -52,15 +55,14 @@ export const DATASETS: Dataset[] = [
       en: "Caraulun–Suai",
       pt: "Caraulun–Suai",
     },
-    source: "Local GeoJSON",
+    source: "Cloudflare R2",
     status: "available",
     metadata: {
       crs: "EPSG:4326",
       quality: "LiDAR survey area",
     },
-    target: "public/data/geojson/aoi_lidar.geojson",
+    target: "vektor/aoi_lidar.geojson",
   },
-
 
   {
     id: "dam_caraulun",
@@ -81,12 +83,12 @@ export const DATASETS: Dataset[] = [
       en: "Caraulun",
       pt: "Caraulun",
     },
-    source: "Local GeoJSON",
+    source: "Cloudflare R2",
     status: "available",
     metadata: {
       crs: "EPSG:4326",
     },
-    target: "public/data/geojson/dam_caraulun.geojson",
+    target: "vektor/dam_caraulun.geojson",
   },
 
   {
@@ -108,12 +110,12 @@ export const DATASETS: Dataset[] = [
       en: "Suai",
       pt: "Suai",
     },
-    source: "Local GeoJSON",
+    source: "Cloudflare R2",
     status: "available",
     metadata: {
       crs: "EPSG:4326",
     },
-    target: "public/data/geojson/dam_suai.geojson",
+    target: "vektor/dam_suai.geojson",
   },
 
   {
@@ -135,12 +137,12 @@ export const DATASETS: Dataset[] = [
       en: "Caraulun–Suai",
       pt: "Caraulun–Suai",
     },
-    source: "Local GeoJSON",
+    source: "Cloudflare R2",
     status: "available",
     metadata: {
       crs: "EPSG:4326",
     },
-    target: "public/data/geojson/bm.geojson",
+    target: "vektor/bm.geojson",
   },
 
   {
@@ -162,12 +164,12 @@ export const DATASETS: Dataset[] = [
       en: "Caraulun–Suai",
       pt: "Caraulun–Suai",
     },
-    source: "Local GeoJSON",
+    source: "Cloudflare R2",
     status: "available",
     metadata: {
       crs: "EPSG:4326",
     },
-    target: "public/data/geojson/cp.geojson",
+    target: "vektor/cp.geojson",
   },
 
   {
@@ -189,12 +191,12 @@ export const DATASETS: Dataset[] = [
       en: "Caraulun",
       pt: "Caraulun",
     },
-    source: "Local GeoJSON",
+    source: "Cloudflare R2",
     status: "available",
     metadata: {
       crs: "EPSG:4326",
     },
-    target: "public/data/geojson/contour_caraulun.geojson",
+    target: "vektor/contour_caraulun.geojson",
   },
 
   {
@@ -216,20 +218,20 @@ export const DATASETS: Dataset[] = [
       en: "Suai",
       pt: "Suai",
     },
-    source: "Local GeoJSON",
+    source: "Cloudflare R2",
     status: "available",
     metadata: {
       crs: "EPSG:4326",
     },
-    target: "public/data/geojson/contour_suai.geojson",
+    target: "vektor/contour_suai.geojson",
   },
-  
+
   {
     id: "kontur_area",
-  title: {
-    id: "Kontur Area",
-    en: "Area Contours",
-    pt: "Curvas de Nível da Área",
+    title: {
+      id: "Kontur Area",
+      en: "Area Contours",
+      pt: "Curvas de Nível da Área",
     },
     abstract: {
       id: "Data garis kontur elevasi yang mencakup keseluruhan area survei Caraulun–Suai.",
@@ -251,88 +253,90 @@ export const DATASETS: Dataset[] = [
     },
     target: "vektor/kontur_area.geojson",
   },
-{
-  id: "orthophoto",
-  title: {
-    id: "Orthophoto Caraulun–Suai",
-    en: "Caraulun–Suai Orthophoto",
-    pt: "Ortofotografia Caraulun–Suai",
-  },
-  abstract: {
-    id: "Citra orthophoto wilayah survei Caraulun–Suai.",
-    en: "Orthophoto imagery of the Caraulun–Suai survey area.",
-    pt: "Imagem ortofotográfica da área de levantamento Caraulun–Suai.",
-  },
-  kind: "raster",
-  format: "XYZ Tiles (WebP)",
-  coverage: {
-    id: "Caraulun–Suai",
-    en: "Caraulun–Suai",
-    pt: "Caraulun–Suai",
-  },
-  source: "Remote XYZ tiles (R2/CDN)",
-  status: "available",
-  metadata: {
-    crs: "EPSG:3857",
-    quality: "Orthophoto imagery",
-  },
-  target: "orthophoto/tiles/{z}/{x}/{y}.webp",
-},
-  {
-  id: "orthophoto_all",
-  title: {
-    id: "Orthophoto All Caraulun–Suai",
-    en: "Caraulun–Suai Full Orthophoto",
-    pt: "Ortofotografia Completa Caraulun–Suai",
-  },
-  abstract: {
-    id: "Citra orthophoto gabungan cakupan penuh wilayah Caraulun–Suai.",
-    en: "Full-coverage orthophoto imagery for the Caraulun–Suai region.",
-    pt: "Imagem ortofotográfica de cobertura completa da região Caraulun–Suai.",
-  },
-  kind: "raster",
-  format: "XYZ Tiles (WebP)",
-  coverage: {
-    id: "Caraulun–Suai",
-    en: "Caraulun–Suai",
-    pt: "Caraulun–Suai",
-  },
-  source: "Remote XYZ tiles (R2/CDN)",
-  status: "available",
-  metadata: {
-    crs: "EPSG:3857",
-    quality: "Full coverage orthophoto imagery",
-  },
-  target: "orthophoto-all/{z}/{x}/{y}.webp",
-},
-{
-  id: "dtm",
-  title: {
-    id: "Digital Terrain Model (DTM)",
-    en: "Digital Terrain Model (DTM)",
-    pt: "Modelo Digital do Terreno (MDT)",
-  },
-  abstract: {
-    id: "Data elevasi Digital Terrain Model hasil pengolahan survei LiDAR wilayah Caraulun–Suai.",
-    en: "Digital Terrain Model elevation data derived from LiDAR survey processing in Caraulun–Suai.",
-    pt: "Dados de elevação do Modelo Digital do Terreno derivados do processamento do levantamento LiDAR em Caraulun–Suai.",
-  },
-  kind: "raster",
-  format: "XYZ Tiles (Terrarium PNG)",
-  coverage: {
-    id: "Caraulun–Suai",
-    en: "Caraulun–Suai",
-    pt: "Caraulun–Suai",
-  },
-  source: "Remote XYZ tiles (R2/CDN)",
-  status: "available",
-  metadata: {
-    crs: "EPSG:3857",
-    quality: "LiDAR-derived Digital Terrain Model",
-  },
-  target: "dtm-all/{z}/{x}/{y}.png (R2/CDN)",
-},
 
+  {
+    id: "orthophoto",
+    title: {
+      id: "Orthophoto Caraulun–Suai",
+      en: "Caraulun–Suai Orthophoto",
+      pt: "Ortofotografia Caraulun–Suai",
+    },
+    abstract: {
+      id: "Citra orthophoto wilayah survei Caraulun–Suai.",
+      en: "Orthophoto imagery of the Caraulun–Suai survey area.",
+      pt: "Imagem ortofotográfica da área de levantamento Caraulun–Suai.",
+    },
+    kind: "raster",
+    format: "XYZ Tiles (WebP)",
+    coverage: {
+      id: "Caraulun–Suai",
+      en: "Caraulun–Suai",
+      pt: "Caraulun–Suai",
+    },
+    source: "Remote XYZ tiles (R2/CDN)",
+    status: "available",
+    metadata: {
+      crs: "EPSG:3857",
+      quality: "Orthophoto imagery",
+    },
+    target: "orthophoto/tiles/{z}/{x}/{y}.webp",
+  },
+
+  {
+    id: "orthophoto_all",
+    title: {
+      id: "Orthophoto All Caraulun–Suai",
+      en: "Caraulun–Suai Full Orthophoto",
+      pt: "Ortofotografia Completa Caraulun–Suai",
+    },
+    abstract: {
+      id: "Citra orthophoto gabungan cakupan penuh wilayah Caraulun–Suai.",
+      en: "Full-coverage orthophoto imagery for the Caraulun–Suai region.",
+      pt: "Imagem ortofotográfica de cobertura completa da região Caraulun–Suai.",
+    },
+    kind: "raster",
+    format: "XYZ Tiles (WebP)",
+    coverage: {
+      id: "Caraulun–Suai",
+      en: "Caraulun–Suai",
+      pt: "Caraulun–Suai",
+    },
+    source: "Remote XYZ tiles (R2/CDN)",
+    status: "available",
+    metadata: {
+      crs: "EPSG:3857",
+      quality: "Full coverage orthophoto imagery",
+    },
+    target: "orthophoto-all/{z}/{x}/{y}.webp",
+  },
+
+  {
+    id: "dtm",
+    title: {
+      id: "Digital Terrain Model (DTM)",
+      en: "Digital Terrain Model (DTM)",
+      pt: "Modelo Digital do Terreno (MDT)",
+    },
+    abstract: {
+      id: "Data elevasi Digital Terrain Model hasil pengolahan survei LiDAR wilayah Caraulun–Suai.",
+      en: "Digital Terrain Model elevation data derived from LiDAR survey processing in Caraulun–Suai.",
+      pt: "Dados de elevação do Modelo Digital do Terreno derivados do processamento do levantamento LiDAR em Caraulun–Suai.",
+    },
+    kind: "raster",
+    format: "XYZ Tiles (Terrarium PNG)",
+    coverage: {
+      id: "Caraulun–Suai",
+      en: "Caraulun–Suai",
+      pt: "Caraulun–Suai",
+    },
+    source: "Remote XYZ tiles (R2/CDN)",
+    status: "available",
+    metadata: {
+      crs: "EPSG:3857",
+      quality: "LiDAR-derived Digital Terrain Model",
+    },
+    target: "dtm-all/{z}/{x}/{y}.png (R2/CDN)",
+  },
 ];
 
 export const DATASET_BY_ID = Object.fromEntries(
