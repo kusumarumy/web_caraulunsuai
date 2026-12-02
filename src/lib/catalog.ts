@@ -4,8 +4,42 @@ import { R2 } from "./config";
 
 const r2 = (path: string) =>
   R2
-    ? `${R2}/caraulunsuai-dataset/${path.replace(/^\/+/, "")}`
+    ? `${R2}/vektor/${path.replace(/^\/+/, "")}`
     : "";
+
+const vectorDataset = (
+  id: string,
+  title: string,
+  titleEn: string,
+  abstract: string,
+  abstractEn: string,
+  filename: string
+): Dataset => ({
+  id,
+  title: {
+    id: title,
+    en: titleEn,
+    pt: titleEn,
+  },
+  abstract: {
+    id: abstract,
+    en: abstractEn,
+    pt: abstractEn,
+  },
+  kind: "vector",
+  format: "GeoJSON",
+  coverage: {
+    id: "Caraulun–Suai",
+    en: "Caraulun–Suai",
+    pt: "Caraulun–Suai",
+  },
+  source: "Cloudflare R2",
+  status: "available",
+  metadata: {
+    crs: "EPSG:4326",
+  },
+  target: `vektor/${filename}`,
+});
 
 export const DATASETS: Dataset[] = [
   {
@@ -35,7 +69,6 @@ export const DATASETS: Dataset[] = [
     },
     target: "vektor/aoi_fotoudara.geojson",
   },
-
   {
     id: "aoi_lidar",
     title: {
@@ -63,7 +96,6 @@ export const DATASETS: Dataset[] = [
     },
     target: "vektor/aoi_lidar.geojson",
   },
-
   {
     id: "dam_caraulun",
     title: {
@@ -90,7 +122,6 @@ export const DATASETS: Dataset[] = [
     },
     target: "vektor/dam_caraulun.geojson",
   },
-
   {
     id: "dam_suai",
     title: {
@@ -117,7 +148,6 @@ export const DATASETS: Dataset[] = [
     },
     target: "vektor/dam_suai.geojson",
   },
-
   {
     id: "bm",
     title: {
@@ -144,7 +174,6 @@ export const DATASETS: Dataset[] = [
     },
     target: "vektor/bm.geojson",
   },
-
   {
     id: "cp",
     title: {
@@ -171,7 +200,6 @@ export const DATASETS: Dataset[] = [
     },
     target: "vektor/cp.geojson",
   },
-
   {
     id: "contour_caraulun",
     title: {
@@ -198,7 +226,6 @@ export const DATASETS: Dataset[] = [
     },
     target: "vektor/contour_caraulun.geojson",
   },
-
   {
     id: "contour_suai",
     title: {
@@ -225,7 +252,6 @@ export const DATASETS: Dataset[] = [
     },
     target: "vektor/contour_suai.geojson",
   },
-
   {
     id: "kontur_area",
     title: {
@@ -254,6 +280,103 @@ export const DATASETS: Dataset[] = [
     target: "vektor/kontur_area.geojson",
   },
 
+  // ----------------------------------------
+  // BUILDINGS & LANDCOVER
+  // ----------------------------------------
+
+  vectorDataset(
+    "bangunan",
+    "Bangunan",
+    "Buildings",
+    "Data spasial bangunan wilayah Caraulun–Suai.",
+    "Building footprint data for Caraulun–Suai.",
+    "bangunan.geojson"
+  ),
+  vectorDataset(
+    "ground",
+    "Tanah terbuka",
+    "Ground",
+    "Kelas tutupan lahan berupa permukaan tanah terbuka.",
+    "Landcover class representing bare or open ground.",
+    "ground.geojson"
+  ),
+  vectorDataset(
+    "highveg",
+    "Vegetasi tinggi",
+    "High Vegetation",
+    "Kelas tutupan lahan berupa vegetasi tinggi.",
+    "Landcover class representing high vegetation.",
+    "highveg.geojson"
+  ),
+  vectorDataset(
+    "lowveg",
+    "Vegetasi rendah",
+    "Low Vegetation",
+    "Kelas tutupan lahan berupa vegetasi rendah.",
+    "Landcover class representing low vegetation.",
+    "lowveg.geojson"
+  ),
+  vectorDataset(
+    "palmtree",
+    "Pohon palem",
+    "Palm Trees",
+    "Kelas tutupan lahan berupa pohon palem.",
+    "Landcover class representing palm trees.",
+    "palmtree.geojson"
+  ),
+  vectorDataset(
+    "ricefield",
+    "Sawah",
+    "Rice Fields",
+    "Kelas tutupan lahan berupa area persawahan.",
+    "Landcover class representing rice fields.",
+    "ricefield.geojson"
+  ),
+  vectorDataset(
+    "river",
+    "Sungai",
+    "Rivers",
+    "Data kelas tutupan lahan sungai.",
+    "Landcover class representing rivers.",
+    "river.geojson"
+  ),
+  vectorDataset(
+    "road",
+    "Jalan",
+    "Roads",
+    "Data kelas tutupan lahan jalan.",
+    "Landcover class representing roads.",
+    "road.geojson"
+  ),
+  vectorDataset(
+    "sugarcane",
+    "Tebu",
+    "Sugarcane",
+    "Kelas tutupan lahan berupa perkebunan tebu.",
+    "Landcover class representing sugarcane fields.",
+    "sugarcane.geojson"
+  ),
+  vectorDataset(
+    "urban",
+    "Area perkotaan",
+    "Urban Area",
+    "Kelas tutupan lahan berupa area terbangun atau perkotaan.",
+    "Landcover class representing urban areas.",
+    "urban.geojson"
+  ),
+  vectorDataset(
+    "waterbody",
+    "Badan air",
+    "Water Bodies",
+    "Kelas tutupan lahan berupa badan air.",
+    "Landcover class representing water bodies.",
+    "waterbody.geojson"
+  ),
+
+  // ----------------------------------------
+  // RASTER DATASETS - UNCHANGED
+  // ----------------------------------------
+
   {
     id: "orthophoto",
     title: {
@@ -281,7 +404,6 @@ export const DATASETS: Dataset[] = [
     },
     target: "orthophoto/tiles/{z}/{x}/{y}.webp",
   },
-
   {
     id: "orthophoto_all",
     title: {
@@ -309,7 +431,6 @@ export const DATASETS: Dataset[] = [
     },
     target: "orthophoto-all/{z}/{x}/{y}.webp",
   },
-
   {
     id: "dtm",
     title: {
