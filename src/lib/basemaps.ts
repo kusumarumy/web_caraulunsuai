@@ -56,26 +56,26 @@ export const BASEMAPS: Basemap[] = [
     maxzoom: 17,
     swatch: "linear-gradient(135deg,#d9d2b6,#b6c79a 50%,#e8e2c8)",
   },
-  {
-    id: "ortho",
-    name: {
-      id: "Foto Udara",
-      en: "Orthophoto",
-      pt: "Ortofotografia",
-    },
-    tiles: [`${R2}/orthophoto/tiles/{z}/{x}/{y}.webp`,],
-    attribution: "Orthophoto © GeoLandscape Caraulun–Suai",
-    minzoom: 13,
-    maxzoom: 21,
-    swatch: "linear-gradient(135deg,#3e4a34,#6d7650 50%,#a39a78)",
-    datasetId: "orthophoto",
+{
+  id: "ortho",
+  name: {
+    id: "Foto Udara Bendungan",
+    en: "Dam Orthophoto",
+    pt: "Ortofotografia da Barragem",
   },
-  {
+  tiles: [`${R2}/orthophoto/tiles/{z}/{x}/{y}.webp`],
+  attribution: "Orthophoto © GeoLandscape Caraulun–Suai",
+  minzoom: 13,
+  maxzoom: 21,
+  swatch: "linear-gradient(135deg,#3e4a34,#6d7650 50%,#a39a78)",
+  datasetId: "orthophoto",
+},
+{
   id: "ortho_all",
   name: {
-    id: "Foto Udara All",
-    en: "Full Orthophoto",
-    pt: "Ortofotografia Completa",
+    id: "Foto Udara Seluruh Area",
+    en: "Full Area Orthophoto",
+    pt: "Ortofotografia de Toda a Área",
   },
   tiles: [
     `${R2}/orthophoto-all/{z}/{x}/{y}.webp`,
