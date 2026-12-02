@@ -6,10 +6,8 @@ import type {
 import { isAvailable } from "./catalog";
 import { R2 } from "./config";
 
-const vec = (name: string) => `/data/geojson/${name}`;
-
-const r2 = (path: string) =>
-  R2 ? `${R2}/${path.replace(/^\/+/, "")}` : "";
+const vec = (name: string) =>
+  R2 ? `${R2}/caraulunsuai-dataset/vektor/${name}` : "";
 
 export const LAYER_GROUPS: {
   id: LayerGroupId;
