@@ -35,6 +35,15 @@ export const LAYER_GROUPS: {
   },
   color: "#D6A77A",
 },
+    {
+    id: "infrastructure",
+    name: {
+      id: "Infrastruktur",
+      en: "Infrastructure",
+      pt: "Infraestrutura",
+    },
+    color: "#FB923C",
+  },
 {
   id: "landcover",
   name: {
@@ -44,16 +53,7 @@ export const LAYER_GROUPS: {
   },
   color: "#65A30D",
 },
-  {
-    id: "terrain",
-    name: {
-      id: "Topografi",
-      en: "Topography",
-      pt: "Topografia",
-    },
-    color: "#F2C14E",
-  },
-  {
+   {
     id: "survey",
     name: {
       id: "Titik Kontrol Survei",
@@ -63,14 +63,16 @@ export const LAYER_GROUPS: {
     color: "#F97316",
   },
   {
-    id: "infrastructure",
+    id: "terrain",
     name: {
-      id: "Infrastruktur",
-      en: "Infrastructure",
-      pt: "Infraestrutura",
+      id: "Topografi",
+      en: "Topography",
+      pt: "Topografia",
     },
-    color: "#FB923C",
+    color: "#F2C14E",
   },
+ 
+
 ];
 
 export const LAYERS: LayerDef[] = [
